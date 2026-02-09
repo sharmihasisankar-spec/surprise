@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Just a Little Surprise 🍫💖</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffe6f0, #fff3d6);
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      max-width: 360px;
+      margin: auto;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      animation: pop 0.6s ease;
+    }
+
+    h2 {
+      color: #ff4f8b;
+    }
+
+    button {
+      padding: 10px 18px;
+      margin: 8px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 15px;
+      background: #ff4f8b;
+      color: white;
+    }
+
+    button:hover {
+      background: #ff2f73;
+    }
+
+    .no {
+      background: #ccc;
+      color: #333;
+      cursor: not-allowed;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .emoji {
+      font-size: 26px;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STEP 1 -->
+  <div class="box" id="step1">
+    <h2>Do you want chocolate? 🍫</h2>
+    <button onclick="showChoco()">YES 😋</button>
+    <button class="no">NO 🙄</button>
+    <p class="emoji">❌ NO option is disabled ❌</p>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="box hidden" id="step2">
+    <h2>Guess my fav chocolate 🍫</h2>
+    <button onclick="wrong()">Dairy Milk 😠💥</button>
+    <button onclick="correctChoco()">KitKat 😍</button>
+    <button onclick="wrong()">Five Star 😡💢</button>
+    <p id="msg1"></p>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="box hidden" id="step3">
+    <h2>What was the color of your dress<br>when I first saw you? 👗</h2>
+    <button onclick="correctColor()">Green 💚</button>
+    <button onclick="wrongColor()">Blue 😤</button>
+    <button onclick="wrongColor()">Red 😾</button>
+    <p id="msg2"></p>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="box hidden" id="step4">
+    <h2>😘💖😘💖😘</h2>
+    <p class="emoji">
+      😘😘😘💋💋💋❤️❤️❤️  
+      💕💕💕💋💋💋😘😘😘
+    </p>
+    <button onclick="finalSurprise()">Click here for a surprise 🎁</button>
+  </div>
+
+  <!-- FINAL -->
+  <div class="box hidden" id="final">
+    <h2>This is for you 🍫💝</h2>
+    <p class="emoji">
+      🍫🍫🍫🍫🍫  
+      🍬🍩🍪🍫  
+      💖💖💖  
+    </p>
+    <p>You deserve all the chocolates and love 🥰</p>
+  </div>
+
+  <script>
+    function showChoco() {
+      document.getElementById("step1").classList.add("hidden");
+      document.getElementById("step2").classList.remove("hidden");
+    }
+
+    function wrong() {
+      document.getElementById("msg1").innerHTML =
+        "NOOO 😡💥 Wrong choice! Try again 😤";
+    }
+
+    function correctChoco() {
+      document.getElementById("msg1").innerHTML =
+        "YESSS 😍✨ Correct my cutie 💖<br>You’re sooo sweet 🍬";
+      setTimeout(() => {
+        document.getElementById("step2").classList.add("hidden");
+        document.getElementById("step3").classList.remove("hidden");
+      }, 1500);
+    }
+
+    function wrongColor() {
+      document.getElementById("msg2").innerHTML =
+        "Hmm nope 😾❌ Think again!";
+    }
+
+    function correctColor() {
+      document.getElementById("msg2").innerHTML =
+        "OMG YES 💚🥰 You remember!";
+      setTimeout(() => {
+        document.getElementById("step3").classList.add("hidden");
+        document.getElementById("step4").classList.remove("hidden");
+      }, 1500);
+    }
+
+    function finalSurprise() {
+      document.getElementById("step4").classList.add("hidden");
+      document.getElementById("final").classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>
